@@ -6,6 +6,8 @@
 #ifndef SIMULATION
 #define SIMULATION
 
-void apply_velocity(physics_object_t* objs, int n_objs, long delta_time);
+void adjust_values(physics_object_t* objs, float dt, int nobjs);
+void resolve_collision(physics_object_t* a, physics_object_t* b);
+int check_bounds(physics_object_t *a, physics_object_t *b);
 
 #endif

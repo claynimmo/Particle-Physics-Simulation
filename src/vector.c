@@ -1,5 +1,5 @@
 #include "vector.h"
-
+#include <math.h>
 vector2_t vec2_add(const vector2_t* a, const vector2_t* b){
     vector2_t out;
     out.x = a->x + b->x;
@@ -17,6 +17,9 @@ vector2_t vec2_mul(const vector2_t* a, float b){
     out.x = a->x * b;
     out.y = a->y * b;
     return out;
+}
+float vec2_mag(const vector2_t* a){
+    return sqrt(pow(a->x,2) + pow(a->y,2));
 }
 float vec2_cross(const vector2_t* a, const vector2_t* b){
     return (a->x * b->y) - (a->y * b->x);
@@ -45,6 +48,9 @@ vector3_t vec3_mul(const vector3_t* a, float b){
     out.y = a->y * b;
     out.z = a->z * b;
     return out;
+}
+float vec3_mag(const vector3_t* a){
+    return sqrt(pow(a->x,2) + pow(a->y,2) + pow(a->z,2));
 }
 vector3_t vec3_cross(const vector3_t* a, const vector3_t* b){
     vector3_t out;
