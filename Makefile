@@ -10,10 +10,10 @@ SRC := $(wildcard $(SRC_DIR)/*.c)
 OBJ := $(SRC:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 
 CC = gcc
-CPPFLAGS := -Iinclude
+CPPFLAGS := -I include -I ./sdl3dev/include
 CFLAGS   := -Wall
-LDFLAGS  := -Llib
-LDLIBS   := -lm
+LDFLAGS  := -L ./sdl3dev/lib
+LDLIBS   := -lSDL3 -lm
 
 .PHONY: all clean
 

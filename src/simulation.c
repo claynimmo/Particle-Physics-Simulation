@@ -62,6 +62,28 @@ void resolve_collision(physics_object_t* a, physics_object_t* b){
     b->velocity = vec2_add(&b->velocity, &i2);
 }
 
+void handle_border_collision(physics_object_t* o, int screen_w, int screen_h){
+    float r = o->radius;
+    float e = o->elasticity;
+    if(o->future_position.x - r < 0){
+        o->future_position.x = r;
+        o->velocity.x = -o->velocity.x * e;
+    }
+    if(o->future_position.x + r > screen_w){
+        o->future_position.x = screen_w - r;
+        o->velocity.x = -o->velocity.x * e;
+    }
+    if(o->future_position.y - r < 0){
+        o->future_position.y = r;
+        o->velocity.y = -o->velocity.y * e;
+    }
+    if(o->future_position.y + r > screen_h){
+        o->future_position.y = screen_h - r;
+        o->velocity.y = -o->velocity.y * e;
+    }
+}
+
+
 bounds2_t calculate_bounds(vector2_t* pos, float rad){
     bounds2_t b = {0};
     b.min.x = pos->x - rad;

@@ -1,0 +1,2 @@
+
+The code uses SDL version 3. To have the program run, the package must be inside the directory. It must be in a folder named sdl3dev, including the include and lib folders. The bin directory, where the program compiles to, must have the SDL3.dll file.
