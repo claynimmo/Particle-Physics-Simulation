@@ -1,0 +1,58 @@
+#include "vector.h"
+
+vector2_t vec2_add(const vector2_t* a, const vector2_t* b){
+    vector2_t out;
+    out.x = a->x + b->x;
+    out.y = a->y + b->y;
+    return out;
+}
+vector2_t vec2_sub(const vector2_t* a, const vector2_t* b){
+    vector2_t out;
+    out.x = a->x - b->x;
+    out.y = a->y - b->y;
+    return out;
+}
+vector2_t vec2_mul(const vector2_t* a, float b){
+    vector2_t out;
+    out.x = a->x * b;
+    out.y = a->y * b;
+    return out;
+}
+float vec2_cross(const vector2_t* a, const vector2_t* b){
+    return (a->x * b->y) - (a->y * b->x);
+}
+float vec2_dot(const vector2_t* a, const vector2_t* b){
+    return (a->x * b->x) + (a->y * b->y);
+}
+
+vector3_t vec3_add(const vector3_t* a, const vector3_t* b){
+    vector3_t out;
+    out.x = a->x + b->x;
+    out.y = a->y + b->y;
+    out.z = a->z + b->z;
+    return out;
+}
+vector3_t vec3_sub(const vector3_t* a, const vector3_t* b){
+    vector3_t out;
+    out.x = a->x - b->x;
+    out.y = a->y - b->y;
+    out.z = a->z - b->z;
+    return out;
+}
+vector3_t vec3_mul(const vector3_t* a, float b){
+    vector3_t out;
+    out.x = a->x * b;
+    out.y = a->y * b;
+    out.z = a->z * b;
+    return out;
+}
+vector3_t vec3_cross(const vector3_t* a, const vector3_t* b){
+    vector3_t out;
+    out.x = (a->y * b->z) - (a->z * b->y);
+    out.y = (a->z * b->x) - (a->x * b->z);
+    out.z = (a->x * b->y) - (a->y * b->x);
+    return out;
+}
+float vec3_dot(const vector3_t* a, const vector3_t* b){
+    return (a->x * b->x) + (a->y * b->y) + (a->z * b->z);
+}

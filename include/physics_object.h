@@ -6,7 +6,7 @@
 #define PHYSICSOBJECT
 
 struct{
-    vector2_t pos;
+    vector2_t position;
     vector2_t velocity;
 } typedef physics_object_t;
 

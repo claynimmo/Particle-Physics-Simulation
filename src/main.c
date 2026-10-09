@@ -18,24 +18,22 @@ int main(){
         return EXIT_FAILURE;
     }
 
+    // main loop. Runs for a bounded amount of frames, so it can exit cleanly
+    long last_time = get_time_ms();
     for(int frame = 0; frame < 300; frame++){
+
         long now = get_time_ms();
         long delta_ms = now - last_time;
-        printf("Frame %d\n", frame);
+        float delta = delta_ms / 1000.0f;
+        last_time = now;
 
-        long end_time = get_time_ms();
-        long elapsed = end_time - now;
-        last_time = elapsed;
-        
-        if (elapsed < frame_duration_ms) {
-            sleep_ms(frame_duration_ms - elapsed);
+        printf("Frame %d, delta = %ld ms\n", frame, delta_ms);
+
+        if(delta_ms < frame_duration_ms){
+            sleep_ms(frame_duration_ms - delta_ms);
         }
     }
 
     free(objs);
-
-    vector2_t pos = {0};
-    pos.x = 10;
-    printf("pos x: %d\n", pos.x);
-    return pos.x;
+    return EXIT_SUCCESS;
 }
