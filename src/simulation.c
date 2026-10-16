@@ -8,12 +8,10 @@
 void adjust_values(physics_object_t* objs, float dt, int nobjs){
     for(int i = 0; i < nobjs; i++){
         physics_object_t* o = &objs[i];
-
         vector2_t da = vec2_mul(&o->acceleration, dt);
         vector2_t dv = vec2_mul(&o->velocity, dt);
         o->velocity = vec2_add(&o->velocity, &da);
 
-        // Predict new position
         o->future_position = vec2_add(&o->position, &dv);
     }
 }
@@ -30,8 +28,7 @@ void resolve_collision(physics_object_t* a, physics_object_t* b){
     float dist = vec2_mag(&n);
     if(dist == 0.0f) return; // avoid division by zero
     float radius_sum = a->radius + b->radius;
-    
-    // normalize
+
     n = vec2_mul(&n, 1.0f / dist);
 
     // penetration correction to remove the overlap
@@ -44,11 +41,10 @@ void resolve_collision(physics_object_t* a, physics_object_t* b){
         b->future_position = vec2_add(&b->future_position, &p2);
     }
 
-    // relative velocity
     vector2_t rv = vec2_sub(&b->velocity, &a->velocity);
 
     float vel_along_normal = vec2_dot(&rv, &n);
-    if(vel_along_normal > 0.0f) return; // moving apart
+    if(vel_along_normal > 0.0f) return;
 
     float e = fmaxf(a->elasticity, b->elasticity);
 
@@ -82,7 +78,6 @@ void handle_border_collision(physics_object_t* o, int screen_w, int screen_h){
         o->velocity.y = -o->velocity.y * e;
     }
 }
-
 
 bounds2_t calculate_bounds(vector2_t* pos, float rad){
     bounds2_t b = {0};
