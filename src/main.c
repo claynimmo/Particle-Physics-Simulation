@@ -14,7 +14,7 @@ static float frand(float min, float max){
 
 int main(){
     srand((unsigned)time(NULL));
-    const int particle_count = 50;
+    const int particle_count = 500;
 
     physics_object_t* objs = malloc(particle_count * sizeof(physics_object_t));
     for(int i = 0; i < particle_count; i++){
@@ -57,9 +57,8 @@ int main(){
             handle_border_collision(&objs[i], win_w, win_h);
         }
         for(int i = 0; i < particle_count; i++){
-            physics_object_t* a = &objs[i];
-            for(int j = 0; j < particle_count; j++){
-                if(i == j){continue;}
+            for(int j = i+1; j < particle_count; j++){
+                physics_object_t* a = &objs[i];
                 physics_object_t* b = &objs[j];
                 if(check_bounds(a, b)){
                     resolve_collision(a, b);
