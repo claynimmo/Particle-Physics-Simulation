@@ -1,5 +1,4 @@
 #include <stdint.h>
-
 #ifndef VECTOR3
 #define VECTOR3
 

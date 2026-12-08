@@ -14,7 +14,7 @@ static float frand(float min, float max){
 
 int main(){
     srand((unsigned)time(NULL));
-    const int particle_count = 500;
+    const int particle_count = 50;
 
     physics_object_t* objs = malloc(particle_count * sizeof(physics_object_t));
     for(int i = 0; i < particle_count; i++){

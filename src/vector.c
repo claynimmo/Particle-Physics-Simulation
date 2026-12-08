@@ -28,6 +28,10 @@ float vec2_dot(const vector2_t* a, const vector2_t* b){
     return (a->x * b->x) + (a->y * b->y);
 }
 
+vector2_t vec2_norm(const vector2_t *a){
+    return vec2_mul(a, (float)1 / vec2_mag(a));
+}
+
 vector3_t vec3_add(const vector3_t* a, const vector3_t* b){
     vector3_t out;
     out.x = a->x + b->x;
@@ -61,4 +65,8 @@ vector3_t vec3_cross(const vector3_t* a, const vector3_t* b){
 }
 float vec3_dot(const vector3_t* a, const vector3_t* b){
     return (a->x * b->x) + (a->y * b->y) + (a->z * b->z);
+}
+
+vector3_t vec3_norm(const vector3_t *a){
+    return vec3_mul(a, (float)1 / vec3_mag(a));
 }
